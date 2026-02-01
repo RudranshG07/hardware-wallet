@@ -5,7 +5,7 @@ const NAMESPACE: &str = "wallet";
 const KEY_NAME: &str = "privkey";
 
 pub fn load_key() -> Option<Vec<u8>> {
-    let nvs_partition: EspNvsPartition<NvsDefault> = match EspNvsPartition::take() {
+    let nvs_partition = match EspNvsPartition::<NvsDefault>::take() {
         Ok(p) => p,
         Err(_) => return None,
     };
@@ -23,7 +23,7 @@ pub fn load_key() -> Option<Vec<u8>> {
 }
 
 pub fn save_key(key: &[u8; 32]) {
-    let nvs_partition: EspNvsPartition<NvsDefault> = match EspNvsPartition::take() {
+    let nvs_partition = match EspNvsPartition::<NvsDefault>::take() {
         Ok(p) => p,
         Err(e) => {
             log::error!("nvs partition failed: {:?}", e);

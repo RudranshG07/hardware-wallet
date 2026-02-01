@@ -1,0 +1,6 @@
+#!/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/python_env/idf5.1_py3.9_env/bin/python
+import sys
+from listnewconfig import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())

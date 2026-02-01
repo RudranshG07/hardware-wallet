@@ -49,22 +49,17 @@ impl Wallet {
         format!("{}...{}", &full[..4], &full[full.len()-4..])
     }
 
-    pub fn sign(&self, tx_xdr_b64: &str, chain: &str) -> String {
-        let tx_bytes = B64.decode(tx_xdr_b64).unwrap_or_default();
-
-        let hash = match chain {
-            "stellar" => stellar_tx_hash(&tx_bytes),
-            _ => Sha256::digest(&tx_bytes).to_vec(),
-        };
-
+    pub fn sign(&self, hash_b64: &str, _chain: &str) -> String {
+        // web app sends the tx hash directly, just sign it
+        let hash = B64.decode(hash_b64).unwrap_or_default();
         let sig = self.signing_key.sign(&hash);
         B64.encode(sig.to_bytes())
     }
 }
 
 fn stellar_tx_hash(envelope_bytes: &[u8]) -> Vec<u8> {
-    // stellar mainnet passphrase hash
-    let network_id = Sha256::digest(b"Public Global Stellar Network ; September 2015");
+    // stellar TESTNET passphrase
+    let network_id = Sha256::digest(b"Test SDF Network ; September 2015");
 
     let mut hasher = Sha256::new();
     hasher.update(&network_id);
