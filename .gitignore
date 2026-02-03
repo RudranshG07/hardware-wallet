@@ -1,5 +1,20 @@
+# Rust (ignore ALL target folders everywhere)
+**/target/
+
+# ESP32 / embuild
+**/.embuild/
+**/build/
+**/*.bin
+**/*.elf
+**/*.map
+**/*.o
+
+# Node / misc
 node_modules/
 dist/
-target/
-.DS_Store
 *.log
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

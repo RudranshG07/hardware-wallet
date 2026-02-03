@@ -1,0 +1,92 @@
+{
+	"cmake" : 
+	{
+		"generator" : 
+		{
+			"multiConfig" : false,
+			"name" : "Ninja"
+		},
+		"paths" : 
+		{
+			"cmake" : "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/cmake/3.24.0/CMake.app/Contents/bin/cmake",
+			"cpack" : "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/cmake/3.24.0/CMake.app/Contents/bin/cpack",
+			"ctest" : "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/cmake/3.24.0/CMake.app/Contents/bin/ctest",
+			"root" : "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/cmake/3.24.0/CMake.app/Contents/share/cmake-3.24"
+		},
+		"version" : 
+		{
+			"isDirty" : false,
+			"major" : 3,
+			"minor" : 24,
+			"patch" : 0,
+			"string" : "3.24.0",
+			"suffix" : ""
+		}
+	},
+	"objects" : 
+	[
+		{
+			"jsonFile" : "codemodel-v2-1535f269930af3909569.json",
+			"kind" : "codemodel",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 4
+			}
+		},
+		{
+			"jsonFile" : "cache-v2-ea78be7ea6db55baacac.json",
+			"kind" : "cache",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 0
+			}
+		},
+		{
+			"jsonFile" : "toolchains-v1-2e78bf98f693e6019177.json",
+			"kind" : "toolchains",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		}
+	],
+	"reply" : 
+	{
+		"client-cargo" : 
+		{
+			"cache-v2" : 
+			{
+				"jsonFile" : "cache-v2-ea78be7ea6db55baacac.json",
+				"kind" : "cache",
+				"version" : 
+				{
+					"major" : 2,
+					"minor" : 0
+				}
+			},
+			"codemodel-v2" : 
+			{
+				"jsonFile" : "codemodel-v2-1535f269930af3909569.json",
+				"kind" : "codemodel",
+				"version" : 
+				{
+					"major" : 2,
+					"minor" : 4
+				}
+			},
+			"toolchains-v1" : 
+			{
+				"jsonFile" : "toolchains-v1-2e78bf98f693e6019177.json",
+				"kind" : "toolchains",
+				"version" : 
+				{
+					"major" : 1,
+					"minor" : 0
+				}
+			}
+		}
+	}
+}

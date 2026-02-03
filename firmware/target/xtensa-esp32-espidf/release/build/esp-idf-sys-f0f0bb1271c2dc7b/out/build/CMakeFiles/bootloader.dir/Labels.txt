@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/CMakeFiles/bootloader
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/CMakeFiles/bootloader.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/CMakeFiles/bootloader-complete.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

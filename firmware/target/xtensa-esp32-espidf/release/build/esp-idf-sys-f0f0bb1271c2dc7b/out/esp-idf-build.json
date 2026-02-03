@@ -1,0 +1,14 @@
+{
+  "esp_idf_dir": "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/esp-idf/v5.1.2",
+  "exported_path_var": "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/xtensa-esp32-elf/esp-12.2.0_20230208/xtensa-esp32-elf/bin:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/esp-clang/15.0.0-23786128ae/esp-clang/bin:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/esp32ulp-elf/2.35_20220830/esp32ulp-elf/bin:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/cmake/3.24.0/CMake.app/Contents/bin:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/ninja/1.10.2:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/esp-rom-elfs/20230320:/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/python_env/idf5.1_py3.9_env/bin:/Users/rudranshg/.cargo/bin:/opt/homebrew/opt/ruby/bin:/Users/rudranshg/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/pmk/env/global/bin:/Library/Apple/usr/bin:/Users/rudranshg/.cargo/bin:/Users/rudranshg/Development/flutter/bin:/Users/rudranshg/.foundry/bin",
+  "venv_python": "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/python_env/idf5.1_py3.9_env/bin/python",
+  "build_dir": "/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/build",
+  "project_dir": "/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out",
+  "compiler": "/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/tools/xtensa-esp32-elf/esp-12.2.0_20230208/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc",
+  "mcu": "esp32",
+  "sdkconfig": null,
+  "sdkconfig_defaults": [
+    "/Users/rudranshg/multichain-hardware-wallet/firmware/target/xtensa-esp32-espidf/release/build/esp-idf-sys-f0f0bb1271c2dc7b/out/gen-sdkconfig.defaults",
+    "/Users/rudranshg/multichain-hardware-wallet/firmware/sdkconfig.defaults"
+  ]
+}

@@ -1,0 +1,1 @@
+/Users/rudranshg/multichain-hardware-wallet/firmware/.embuild/espressif/esp-idf/v5.1.2/components/mbedtls/mbedtls/library/error.c

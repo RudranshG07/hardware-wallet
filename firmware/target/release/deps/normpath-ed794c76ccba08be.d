@@ -1,0 +1,11 @@
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/normpath-ed794c76ccba08be.d: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/base.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/cmp.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/error.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/common/mod.rs
+
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/libnormpath-ed794c76ccba08be.rlib: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/base.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/cmp.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/error.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/common/mod.rs
+
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/libnormpath-ed794c76ccba08be.rmeta: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/base.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/cmp.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/error.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/common/mod.rs
+
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/lib.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/base.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/cmp.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/error.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/normpath-1.5.0/src/common/mod.rs:

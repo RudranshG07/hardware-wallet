@@ -1,0 +1,14 @@
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/serde-4993f5682ea4c5fe.d: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudranshg/multichain-hardware-wallet/firmware/target/release/build/serde-10a5058a70bb9c2d/out/private.rs
+
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/libserde-4993f5682ea4c5fe.rlib: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudranshg/multichain-hardware-wallet/firmware/target/release/build/serde-10a5058a70bb9c2d/out/private.rs
+
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/deps/libserde-4993f5682ea4c5fe.rmeta: /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/rudranshg/multichain-hardware-wallet/firmware/target/release/build/serde-10a5058a70bb9c2d/out/private.rs
+
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/Users/rudranshg/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/build/serde-10a5058a70bb9c2d/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/rudranshg/multichain-hardware-wallet/firmware/target/release/build/serde-10a5058a70bb9c2d/out
