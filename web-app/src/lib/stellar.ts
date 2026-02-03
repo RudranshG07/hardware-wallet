@@ -21,7 +21,7 @@ export async function buildPaymentTx(
   destination: string,
   amount: string,
   memo?: string
-): Promise<{ tx: StellarSdk.Transaction; xdr: string }> {
+): Promise<{ tx: StellarSdk.Transaction; hash: string }> {
   const account = await server.loadAccount(sourcePublicKey)
 
   let builder = new StellarSdk.TransactionBuilder(account, {

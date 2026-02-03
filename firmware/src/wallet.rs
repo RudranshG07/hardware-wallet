@@ -18,7 +18,6 @@ impl Wallet {
                 }
             }
             None => {
-                // no key found, generate fresh one
                 let key = Self::generate_key();
                 storage::save_key(&key);
                 Wallet {
@@ -29,8 +28,7 @@ impl Wallet {
     }
 
     fn generate_key() -> [u8; 32] {
-        // ghetto rng using esp32 hardware rng
-        let mut key = [0u8; 32];
+        let mut key = [0u8; 32]; // ghetto rng from esp32 hardware
         unsafe {
             for i in 0..32 {
                 key[i] = (esp_idf_sys::esp_random() & 0xFF) as u8;
@@ -50,7 +48,6 @@ impl Wallet {
     }
 
     pub fn sign(&self, hash_b64: &str, _chain: &str) -> String {
-        // web app sends the tx hash directly, just sign it
         let hash = B64.decode(hash_b64).unwrap_or_default();
         let sig = self.signing_key.sign(&hash);
         B64.encode(sig.to_bytes())
@@ -58,19 +55,17 @@ impl Wallet {
 }
 
 fn stellar_tx_hash(envelope_bytes: &[u8]) -> Vec<u8> {
-    // stellar TESTNET passphrase
     let network_id = Sha256::digest(b"Test SDF Network ; September 2015");
-
     let mut hasher = Sha256::new();
     hasher.update(&network_id);
-    hasher.update([0, 0, 0, 2]); // envelope type tx
+    hasher.update([0, 0, 0, 2]);
     hasher.update(envelope_bytes);
     hasher.finalize().to_vec()
 }
 
 fn stellar_encode_pubkey(raw: &[u8]) -> String {
-    // stellar uses weird ass base32 with version byte and checksum
-    let mut payload = vec![6 << 3]; // G = version byte for public key
+    // weird ass base32 encoding
+    let mut payload = vec![6 << 3];
     payload.extend_from_slice(raw);
 
     let checksum = crc16(&payload);

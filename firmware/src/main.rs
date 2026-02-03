@@ -4,14 +4,13 @@ use esp_idf_hal::i2c::{I2cConfig, I2cDriver};
 use esp_idf_hal::peripherals::Peripherals;
 use esp_idf_hal::prelude::*;
 use esp_idf_hal::uart::{UartConfig, UartDriver};
-use ssd1306::{prelude::*, I2CDisplayInterface, Ssd1306};
+use ssd1306::{prelude::*, I2CDisplayInterface, Ssd1306, mode::BufferedGraphicsMode};
 use embedded_graphics::{
     mono_font::{ascii::FONT_6X10, MonoTextStyle},
     pixelcolor::BinaryColor,
     prelude::*,
     text::Text,
 };
-use embedded_hal::digital::InputPin as EmbeddedInputPin;
 
 mod wallet;
 mod stellar;
@@ -26,52 +25,45 @@ fn main() {
     esp_idf_sys::link_patches();
     esp_idf_svc::log::EspLogger::initialize_default();
 
-    log::info!("[BOOT] starting...");
-
     let p = Peripherals::take().unwrap();
 
-    // uart0 for USB serial comms
     let uart = UartDriver::new(
         p.uart0,
-        p.pins.gpio1, // TX
-        p.pins.gpio3, // RX
+        p.pins.gpio1,
+        p.pins.gpio3,
         Option::<esp_idf_hal::gpio::Gpio0>::None,
         Option::<esp_idf_hal::gpio::Gpio0>::None,
         &UartConfig::default().baudrate(Hertz(115200)),
-    ).expect("uart init failed");
+    ).expect("uart fucked");
 
-    // i2c for the tiny ass oled
     let i2c = I2cDriver::new(
         p.i2c0,
-        p.pins.gpio21,
-        p.pins.gpio22,
+        p.pins.gpio32,
+        p.pins.gpio33,
         &I2cConfig::new().baudrate(400.kHz().into()),
-    ).expect("i2c broke af");
+    ).expect("i2c fucked");
 
     let interface = I2CDisplayInterface::new(i2c);
     let mut disp = Ssd1306::new(interface, DisplaySize128x64, DisplayRotation::Rotate0)
         .into_buffered_graphics_mode();
-    let _ = disp.init();
+    disp.init().ok();
 
-    // buttons - gpio15=confirm, gpio16=reject
-    let mut btn_confirm = PinDriver::input(p.pins.gpio15).unwrap();
-    let mut btn_reject = PinDriver::input(p.pins.gpio16).unwrap();
+    let mut btn_confirm = PinDriver::input(p.pins.gpio25).unwrap();
+    let mut btn_reject = PinDriver::input(p.pins.gpio12).unwrap();
     btn_confirm.set_pull(Pull::Up).unwrap();
     btn_reject.set_pull(Pull::Up).unwrap();
 
-    log::info!("[BOOT] peripherals ok");
+    let wallet = Wallet::load_or_create();
 
-    let mut wallet = Wallet::load_or_create();
-
-    log::info!("[BOOT] wallet ready: {}", wallet.get_short_address());
-
-    show_text(&mut disp, "WALLET READY");
-    show_text_line2(&mut disp, &wallet.get_short_address());
+    // show startup screen
+    disp.clear(BinaryColor::Off).ok();
+    let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
+    Text::new("WALLET READY", Point::new(0, 10), style).draw(&mut disp).ok();
+    Text::new(&wallet.get_short_address(), Point::new(0, 24), style).draw(&mut disp).ok();
+    disp.flush().ok();
 
     let mut buf = [0u8; 2048];
     let mut buf_idx = 0;
-
-    log::info!("[BOOT] entering main loop");
 
     loop {
         let mut byte = [0u8; 1];
@@ -80,7 +72,7 @@ fn main() {
                 if buf_idx > 0 {
                     if let Ok(cmd_str) = core::str::from_utf8(&buf[..buf_idx]) {
                         let cmd_str = cmd_str.trim();
-                        let resp = handle_cmd(cmd_str, &mut wallet, &mut disp, &mut btn_confirm, &mut btn_reject);
+                        let resp = handle_cmd(cmd_str, &wallet, &mut disp, &mut btn_confirm, &mut btn_reject);
                         let resp_json = serde_json::to_string(&resp).unwrap_or("{}".into());
                         uart.write(resp_json.as_bytes()).ok();
                         uart.write(b"\n").ok();
@@ -96,70 +88,86 @@ fn main() {
     }
 }
 
-fn handle_cmd<D, C, R>(
+type Display = Ssd1306<I2CInterface<I2cDriver<'static>>, DisplaySize128x64, BufferedGraphicsMode<DisplaySize128x64>>;
+
+fn handle_cmd<C, R>(
     cmd_str: &str,
-    wallet: &mut Wallet,
-    disp: &mut D,
+    wallet: &Wallet,
+    disp: &mut Display,
     btn_confirm: &mut C,
     btn_reject: &mut R,
 ) -> Response
 where
-    D: DrawTarget<Color = BinaryColor>,
-    C: EmbeddedInputPin,
-    R: EmbeddedInputPin,
+    C: embedded_hal::digital::InputPin,
+    R: embedded_hal::digital::InputPin,
 {
     let cmd: Command = match serde_json::from_str(cmd_str) {
         Ok(c) => c,
-        Err(_) => return Response::error("json parse failed bruv"),
+        Err(_) => return Response::error("json parse failed"),
     };
 
-    match cmd {
-        Command::Ping => Response::pong(),
+    let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
 
-        Command::GetPublicKey => Response::public_key(&wallet.get_public_key()),
+    match cmd {
+        Command::Ping => {
+            disp.clear(BinaryColor::Off).ok();
+            Text::new("CONNECTED", Point::new(0, 10), style).draw(disp).ok();
+            Text::new(&wallet.get_short_address(), Point::new(0, 24), style).draw(disp).ok();
+            disp.flush().ok();
+            Response::pong()
+        }
+
+        Command::GetPublicKey => {
+            disp.clear(BinaryColor::Off).ok();
+            Text::new("WALLET READY", Point::new(0, 10), style).draw(disp).ok();
+            Text::new(&wallet.get_short_address(), Point::new(0, 24), style).draw(disp).ok();
+            disp.flush().ok();
+            Response::public_key(&wallet.get_public_key())
+        }
 
         Command::Sign { tx, chain } => {
-            // show confirm prompt
-            show_text(disp, "CONFIRM TX?");
-            show_text_line2(disp, &format!("{} tx", chain));
+            disp.clear(BinaryColor::Off).ok();
+            Text::new("CONFIRM TX?", Point::new(0, 10), style).draw(disp).ok();
+            Text::new(&format!("{} tx", chain), Point::new(0, 24), style).draw(disp).ok();
+            Text::new("[CONFIRM]  [REJECT]", Point::new(0, 54), style).draw(disp).ok();
+            disp.flush().ok();
 
-            // wait for button press
             loop {
                 if btn_confirm.is_low().unwrap_or(false) {
                     FreeRtos::delay_ms(50);
                     let sig = wallet.sign(&tx, &chain);
-                    show_text(disp, "SIGNED");
+
+                    disp.clear(BinaryColor::Off).ok();
+                    Text::new("SIGNED OK", Point::new(0, 10), style).draw(disp).ok();
+                    disp.flush().ok();
                     FreeRtos::delay_ms(500);
+
+                    // back to ready
+                    disp.clear(BinaryColor::Off).ok();
+                    Text::new("WALLET READY", Point::new(0, 10), style).draw(disp).ok();
+                    Text::new(&wallet.get_short_address(), Point::new(0, 24), style).draw(disp).ok();
+                    disp.flush().ok();
+
                     return Response::signature(&sig);
                 }
                 if btn_reject.is_low().unwrap_or(false) {
                     FreeRtos::delay_ms(50);
-                    show_text(disp, "REJECTED");
+
+                    disp.clear(BinaryColor::Off).ok();
+                    Text::new("REJECTED", Point::new(0, 10), style).draw(disp).ok();
+                    disp.flush().ok();
                     FreeRtos::delay_ms(500);
-                    return Response::error("user said nope");
+
+                    // back to ready
+                    disp.clear(BinaryColor::Off).ok();
+                    Text::new("WALLET READY", Point::new(0, 10), style).draw(disp).ok();
+                    Text::new(&wallet.get_short_address(), Point::new(0, 24), style).draw(disp).ok();
+                    disp.flush().ok();
+
+                    return Response::error("user rejected");
                 }
                 FreeRtos::delay_ms(10);
             }
         }
     }
-}
-
-fn show_text<D: DrawTarget<Color = BinaryColor>>(disp: &mut D, msg: &str) {
-    let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
-    disp.clear(BinaryColor::Off).ok();
-    Text::new(msg, Point::new(0, 10), style).draw(disp).ok();
-}
-
-fn show_text_line2<D: DrawTarget<Color = BinaryColor>>(disp: &mut D, msg: &str) {
-    let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
-    Text::new(msg, Point::new(0, 24), style).draw(disp).ok();
-}
-
-fn show_tx<D: DrawTarget<Color = BinaryColor>>(disp: &mut D, info: &stellar::TxInfo) {
-    let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
-    disp.clear(BinaryColor::Off).ok();
-    Text::new(&info.operation, Point::new(0, 10), style).draw(disp).ok();
-    Text::new(&info.amount, Point::new(0, 22), style).draw(disp).ok();
-    Text::new(&info.destination_short, Point::new(0, 34), style).draw(disp).ok();
-    Text::new("[OK]      [CANCEL]", Point::new(0, 54), style).draw(disp).ok();
 }
