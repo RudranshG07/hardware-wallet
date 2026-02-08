@@ -5,7 +5,17 @@ use serde::{Deserialize, Serialize};
 pub enum Command {
     Ping,
     GetPublicKey,
-    Sign { tx: String, chain: String },
+    ShowQr,
+    Sign {
+        tx: String,
+        chain: String,
+        #[serde(default)]
+        amount: Option<String>,
+        #[serde(default)]
+        recipient: Option<String>,
+        #[serde(default)]
+        tx_type: Option<String>,
+    },
 }
 
 #[derive(Serialize)]

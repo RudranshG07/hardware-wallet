@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import FaultyTerminal from './components/FaultyTerminal'
 import { useWallet } from './hooks/useWallet'
 import { getBalance, buildPaymentTx, submitTx, validateAddress } from './lib/stellar'
-import { getVaultBalance, buildDepositTx, buildSwapTx, buildTrustlineTx, hasUsdcTrustline, getVaultAddress, getPoolReserves, getSwapQuote, getUsdcBalance } from './lib/vault'
+import { getVaultBalance, buildDepositTx, buildWithdrawTx, buildSwapTx, buildTrustlineTx, hasUsdcTrustline, getVaultAddress, getPoolReserves, getSwapQuote, getUsdcBalance } from './lib/vault'
 
 type Status = { msg: string; type: 'normal' | 'error' | 'success' }
 type Mode = 'basic' | 'vault' | 'swap'
@@ -13,7 +13,7 @@ function shortAddr(addr: string): string {
 }
 
 export default function App() {
-  const { connected, publicKey, connect, disconnect, sign } = useWallet()
+  const { connected, publicKey, connect, disconnect, sign, showQr } = useWallet()
   const [balance, setBalance] = useState('-')
   const [poolBal, setPoolBal] = useState('-')
   const [recipient, setRecipient] = useState('')
@@ -27,8 +27,24 @@ export default function App() {
   const [reserves, setReserves] = useState({ xlm: 1000, usdc: 1000 })
   const [hasTrustline, setHasTrustline] = useState(false)
   const [usdcBal, setUsdcBal] = useState('0')
+  const [lastTxHash, setLastTxHash] = useState('')
+  const [xlmPrice, setXlmPrice] = useState<number | null>(null)
 
   const serialSupported = 'serial' in navigator
+
+  // fetch XLM price
+  useEffect(() => {
+    const fetchPrice = async () => {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=stellar&vs_currencies=usd')
+        const data = await res.json()
+        setXlmPrice(data.stellar.usd)
+      } catch { /* ignore */ }
+    }
+    fetchPrice()
+    const interval = setInterval(fetchPrice, 30000) // update every 30s
+    return () => clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     if (publicKey) {
@@ -87,10 +103,11 @@ export default function App() {
       setStatus({ msg: 'Building tx...', type: 'normal' })
       const { tx, hash: txHash } = await buildPaymentTx(publicKey, recipient.trim(), amount, memo || undefined)
       setStatus({ msg: 'Confirm on device...', type: 'normal' })
-      const signature = await sign(txHash, 'stellar')
+      const signature = await sign(txHash, 'stellar', { amount, recipient: recipient.trim(), tx_type: 'SEND' })
       setStatus({ msg: 'Broadcasting...', type: 'normal' })
       const hash = await submitTx(tx, publicKey, signature)
-      setStatus({ msg: `Sent! ${hash.slice(0, 12)}...`, type: 'success' })
+      setLastTxHash(hash)
+      setStatus({ msg: 'Sent!', type: 'success' })
       setRecipient(''); setAmount(''); setMemo('')
       setTimeout(refreshBalances, 3000)
     } catch (e: any) {
@@ -106,10 +123,11 @@ export default function App() {
       setStatus({ msg: 'Building deposit...', type: 'normal' })
       const { tx, hash: txHash } = await buildDepositTx(publicKey, amount)
       setStatus({ msg: 'Confirm on device...', type: 'normal' })
-      const signature = await sign(txHash, 'stellar')
+      const signature = await sign(txHash, 'stellar', { amount, tx_type: 'DEPOSIT' })
       setStatus({ msg: 'Broadcasting...', type: 'normal' })
       const hash = await submitTx(tx, publicKey, signature)
-      setStatus({ msg: `Deposited! ${hash.slice(0, 12)}...`, type: 'success' })
+      setLastTxHash(hash)
+      setStatus({ msg: 'Deposited!', type: 'success' })
       setAmount('')
       setTimeout(refreshBalances, 3000)
     } catch (e: any) {
@@ -120,7 +138,22 @@ export default function App() {
 
   const handleWithdraw = async () => {
     if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) <= 0) { setStatus({ msg: 'Invalid amount', type: 'error' }); return }
-    setStatus({ msg: 'Withdraw requires vault multisig', type: 'error' })
+    setLoading(true)
+    try {
+      setStatus({ msg: 'Building withdraw...', type: 'normal' })
+      const { tx, hash: txHash } = await buildWithdrawTx(publicKey, amount)
+      setStatus({ msg: 'Confirm on device...', type: 'normal' })
+      const signature = await sign(txHash, 'stellar', { amount, tx_type: 'WITHDRAW' })
+      setStatus({ msg: 'Broadcasting...', type: 'normal' })
+      const hash = await submitTx(tx, publicKey, signature)
+      setLastTxHash(hash)
+      setStatus({ msg: 'Withdrawn!', type: 'success' })
+      setAmount('')
+      setTimeout(refreshBalances, 3000)
+    } catch (e: any) {
+      setStatus({ msg: e.message || 'Failed', type: 'error' })
+    }
+    setLoading(false)
   }
 
   const handleAddTrustline = async () => {
@@ -129,10 +162,11 @@ export default function App() {
       setStatus({ msg: 'Building trustline tx...', type: 'normal' })
       const { tx, hash: txHash } = await buildTrustlineTx(publicKey)
       setStatus({ msg: 'Confirm on device...', type: 'normal' })
-      const signature = await sign(txHash, 'stellar')
+      const signature = await sign(txHash, 'stellar', { tx_type: 'TRUST' })
       setStatus({ msg: 'Broadcasting...', type: 'normal' })
       const hash = await submitTx(tx, publicKey, signature)
-      setStatus({ msg: `Trustline added! ${hash.slice(0, 12)}...`, type: 'success' })
+      setLastTxHash(hash)
+      setStatus({ msg: 'Trustline added!', type: 'success' })
       setHasTrustline(true)
     } catch (e: any) {
       setStatus({ msg: e.message || 'Failed', type: 'error' })
@@ -155,10 +189,11 @@ export default function App() {
       const xlmToUsdc = swapDirection === 'xlm_to_usdc'
       const { tx, hash: txHash } = await buildSwapTx(publicKey, amount, xlmToUsdc)
       setStatus({ msg: 'Confirm on device...', type: 'normal' })
-      const signature = await sign(txHash, 'stellar')
+      const signature = await sign(txHash, 'stellar', { amount, tx_type: 'SWAP' })
       setStatus({ msg: 'Executing swap...', type: 'normal' })
       const hash = await submitTx(tx, publicKey, signature)
-      setStatus({ msg: `Swapped! ${hash.slice(0, 12)}...`, type: 'success' })
+      setLastTxHash(hash)
+      setStatus({ msg: 'Swapped!', type: 'success' })
       setAmount('')
       setTimeout(refreshBalances, 3000)
     } catch (e: any) {
@@ -177,7 +212,15 @@ export default function App() {
 
       <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-black/80 border border-yellow-500/30 rounded-lg p-6 backdrop-blur-sm">
-          <h1 className="text-xl font-mono text-yellow-400 mb-4 text-center">HARDWARE WALLET</h1>
+          <div className="flex justify-between items-center mb-4">
+            <h1 className="text-xl font-mono text-yellow-400">HARDWARE WALLET</h1>
+            {xlmPrice && (
+              <div className="text-right">
+                <div className="text-green-400 font-mono text-sm">XLM ${xlmPrice.toFixed(4)}</div>
+                <div className="text-green-400/50 text-xs">LIVE</div>
+              </div>
+            )}
+          </div>
 
           <div className="flex mb-4 border border-yellow-500/30 rounded overflow-hidden">
             {(['basic', 'vault', 'swap'] as Mode[]).map(m => (
@@ -202,10 +245,22 @@ export default function App() {
                   <span className="text-yellow-500/60 text-xs">Address</span>
                   <span className="text-yellow-400 font-mono text-xs">{shortAddr(publicKey)}</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between mb-1">
                   <span className="text-yellow-500/60 text-xs">Balance</span>
                   <span className="text-yellow-400 font-mono text-sm">{balance}</span>
                 </div>
+                {xlmPrice && balance !== '-' && (
+                  <div className="flex justify-between mb-2">
+                    <span className="text-yellow-500/60 text-xs">Value</span>
+                    <span className="text-green-400 font-mono text-sm">
+                      ${(parseFloat(balance.replace(' XLM', '')) * xlmPrice).toFixed(2)} USD
+                    </span>
+                  </div>
+                )}
+                <button onClick={showQr} disabled={loading}
+                  className="w-full py-1.5 bg-blue-500/20 border border-blue-500/40 text-blue-400 font-mono text-xs rounded hover:bg-blue-500/30 disabled:opacity-50">
+                  📱 SHOW QR ON DEVICE
+                </button>
               </div>
 
               {mode === 'basic' && (
@@ -293,6 +348,13 @@ export default function App() {
 
           <div className={`text-center text-sm font-mono ${status.type === 'error' ? 'text-red-500' : status.type === 'success' ? 'text-green-500' : 'text-yellow-500/60'}`}>
             {status.msg}
+            {status.type === 'success' && lastTxHash && (
+              <a href={`https://stellar.expert/explorer/testnet/tx/${lastTxHash}`}
+                target="_blank" rel="noopener noreferrer"
+                className="block text-blue-400 underline text-xs mt-1 hover:text-blue-300">
+                View on Explorer
+              </a>
+            )}
           </div>
         </div>
       </div>

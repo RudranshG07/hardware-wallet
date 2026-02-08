@@ -1,12 +1,8 @@
-# ======================
-# Rust (ignore ALL target folders everywhere)
-# ======================
+
 **/target/
 **/*.rs.bk
 
-# ======================
-# ESP32 / ESP-IDF / embuild
-# ======================
+
 **/.embuild/
 **/.embuild/**
 **/build/
@@ -19,16 +15,12 @@
 **/*.a
 **/*.d
 
-# ======================
-# Node / misc
-# ======================
+
 node_modules/
 dist/
 *.log
 
-# ======================
-# OS / IDE
-# ======================
+
 .DS_Store
 .vscode/
 .idea/

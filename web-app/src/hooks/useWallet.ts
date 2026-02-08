@@ -3,7 +3,8 @@ import { useState, useCallback, useRef } from 'react'
 type Command =
   | { cmd: 'ping' }
   | { cmd: 'get_public_key' }
-  | { cmd: 'sign'; tx: string; chain: string }
+  | { cmd: 'show_qr' }
+  | { cmd: 'sign'; tx: string; chain: string; amount?: string; recipient?: string; tx_type?: string }
 
 type Response =
   | { status: string }
@@ -77,11 +78,26 @@ export function useWallet() {
     setPublicKey('')
   }, [])
 
-  const sign = useCallback(async (tx: string, chain: string): Promise<string> => {
-    const resp = await send({ cmd: 'sign', tx, chain })
+  const sign = useCallback(async (
+    tx: string,
+    chain: string,
+    details?: { amount?: string; recipient?: string; tx_type?: string }
+  ): Promise<string> => {
+    const resp = await send({
+      cmd: 'sign',
+      tx,
+      chain,
+      amount: details?.amount,
+      recipient: details?.recipient,
+      tx_type: details?.tx_type
+    })
     if ('signature' in resp) return resp.signature
     throw new Error('error' in resp ? resp.error : 'signing failed')
   }, [send])
 
-  return { connected, publicKey, connect, disconnect, sign }
+  const showQr = useCallback(async () => {
+    await send({ cmd: 'show_qr' })
+  }, [send])
+
+  return { connected, publicKey, connect, disconnect, sign, showQr }
 }
