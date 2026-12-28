@@ -1,2 +1,5 @@
-built in rust this is a secure open-source hardware wallet running on ESP32 with OLED display and physical confirmation buttons. It enables native smart-contract interactions shows clear transaction details on-device and keeps private keys fully air-gapped built-in DeFi features with strong hardware-level security.
+# hardware wallet
 
+esp32 hardware wallet for stellar, firmware in rust.
+
+the key is made on the device and never leaves it. the screen shows the amount and recipient, and nothing gets signed until you press the button.
